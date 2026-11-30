@@ -16,3 +16,5 @@ npm run seed
 npm run build
 npm start # only for testing
 ```
+
+# TO-DO: develop back-end with NestJS + deploy on GCP (bônus)

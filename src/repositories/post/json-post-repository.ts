@@ -1,5 +1,5 @@
 import { PostModel } from '@/models/post/post-model';
-import { PostRepository } from './post-repository';
+import { PostRepository } from './post-repository.interface';
 import { resolve } from 'path';
 import { readFile, writeFile } from 'fs/promises';
 
@@ -13,7 +13,6 @@ const JSON_POSTS_FILE_PATH = resolve(
   'seed',
   'posts.json',
 );
-
 
 export class JsonPostRepository implements PostRepository {
   private async simulateWait() {

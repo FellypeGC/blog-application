@@ -1,5 +1,5 @@
 import { PostModel } from '@/models/post/post-model';
-import { PostRepository } from './post-repository';
+import { PostRepository } from './post-repository.interface';
 import { drizzleDb } from '@/db/drizzle';
 import { asyncDelay } from '@/utils/async-delay';
 import { postsTable } from '@/db/drizzle/schemas';
@@ -105,12 +105,14 @@ export class DrizzlePostRepository implements PostRepository {
       updatedAt,
     };
 
-    await drizzleDb.update(postsTable).set(postData).where(eq(postsTable.id, id));
+    await drizzleDb
+      .update(postsTable)
+      .set(postData)
+      .where(eq(postsTable.id, id));
 
     return {
       ...oldPost,
       ...postData,
-    }
+    };
   }
 }
-
